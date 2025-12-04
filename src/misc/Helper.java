@@ -28,6 +28,11 @@ public class Helper {
                 .collect(Collectors.groupingBy(Integer::intValue, Collectors.counting()));
     }
 
+    public static Map<Integer, Long> generateIntegerMapFromList(List<Integer> input) {
+        return input.stream()
+                .collect(Collectors.groupingBy(Integer::intValue, Collectors.counting()));
+    }
+
     public static int[] removeNthElement(int[] input, int n) {
         List<Integer> temp = new ArrayList<>(Arrays.stream(input)
                 .boxed()

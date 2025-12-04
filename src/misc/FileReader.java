@@ -26,6 +26,15 @@ public class FileReader {
         return output;
     }
 
+    public static List<List<Integer>> getInputAsIntegerLists(String filename) throws IOException {
+        List<List<Integer>> output = new ArrayList<>();
+        for (String s : readInput(filename)) {
+            List<Integer> integers = Arrays.stream(s.split("")).map(Integer::parseInt).collect(Collectors.toList());
+            output.add(integers);
+        }
+        return output;
+    }
+
     public static char[][] getInputAsCharArray(String filename) throws IOException {
         List<String> lines = FileReader.readInput(filename);
         char[][] output = new char[lines.size()][];
@@ -70,4 +79,6 @@ public class FileReader {
 
         return output;
     }
+
+
 }
